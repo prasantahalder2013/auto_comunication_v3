@@ -1,0 +1,65 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  sales_date: MyString
+  string: MyString
+  eta_date: MyString
+  string: MyString
+  last_updated: MyString
+  string: MyString
+  company_name: MyString
+  string: MyString
+  contract_number: MyString
+  string: MyString
+  material: MyString
+  string: MyString
+  origin_name: MyString
+  string: MyString
+  container_series: MyString
+  string: MyString
+  loaded_net_quantity: MyString
+  string: MyString
+  container_number: MyString
+  string: MyString
+  sale_price: MyString
+  string: MyString
+  destination_port_name: MyString
+  string: MyString
+  vendor_name: MyString
+  string: MyString
+  vendor_country: MyString
+  string: MyString
+  link_to_update_eta: MyString
+  string: MyString
+
+two:
+  sales_date: MyString
+  string: MyString
+  eta_date: MyString
+  string: MyString
+  last_updated: MyString
+  string: MyString
+  company_name: MyString
+  string: MyString
+  contract_number: MyString
+  string: MyString
+  material: MyString
+  string: MyString
+  origin_name: MyString
+  string: MyString
+  container_series: MyString
+  string: MyString
+  loaded_net_quantity: MyString
+  string: MyString
+  container_number: MyString
+  string: MyString
+  sale_price: MyString
+  string: MyString
+  destination_port_name: MyString
+  string: MyString
+  vendor_name: MyString
+  string: MyString
+  vendor_country: MyString
+  string: MyString
+  link_to_update_eta: MyString
+  string: MyString

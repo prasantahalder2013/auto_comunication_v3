@@ -1,0 +1,15 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  communication_identifier: MyString
+  communication_type: MyString
+  user_type: MyString
+  communication_detail: MyText
+  content: MyText
+
+two:
+  communication_identifier: MyString
+  communication_type: MyString
+  user_type: MyString
+  communication_detail: MyText
+  content: MyText

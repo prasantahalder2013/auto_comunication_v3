@@ -1,0 +1,11 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  report_date: 2020-02-01 10:46:51
+  no_of_buyer_visited: 1
+  no_of_buyer_posted_requirement: 1
+
+two:
+  report_date: 2020-02-01 10:46:51
+  no_of_buyer_visited: 1
+  no_of_buyer_posted_requirement: 1

@@ -1,0 +1,23 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  communication_type: MyString
+  user_id: 1
+  subject: MyText
+  message: MyText
+  email: MyString
+  phone: MyString
+  device_type: MyString
+  device_id: MyText
+  device_token: MyText
+
+two:
+  communication_type: MyString
+  user_id: 1
+  subject: MyText
+  message: MyText
+  email: MyString
+  phone: MyString
+  device_type: MyString
+  device_id: MyText
+  device_token: MyText

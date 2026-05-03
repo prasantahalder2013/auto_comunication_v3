@@ -1,0 +1,2 @@
+class OfficeEverydayReport < ApplicationRecord
+end

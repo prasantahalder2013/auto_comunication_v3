@@ -1,0 +1,9 @@
+curl --request POST \
+  --url https://api.msg91.com/api/v2/sendsms \
+  --header 'authkey: 313870Av8mJvmDFxN5e2603eaP1' \
+  --header 'content-type: application/json' \
+  --data '{ "sender": "METLMN", "route": "4", "country": "91", "sms": [ { "message": "Message1", "to": [ "9836157098" ] } ] }'
+  
+
+  
+  

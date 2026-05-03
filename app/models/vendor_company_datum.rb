@@ -1,0 +1,2 @@
+class VendorCompanyDatum < ApplicationRecord
+end

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta content='text/html; charset=UTF-8' http-equiv='Content-Type' />
+  </head>
+  <body>
+    <% if @business_type == "import" %>
+      <div style="height:200px;overflow:hidden;">
+          <img src="https://www.themetalmann.com/header-image.png"">
+      </div>
+    <% else %>
+      <div style="height:200px;overflow:hidden;">
+          <img src="https://www.mscmetalmann.com/header-image.png"">
+      </div>
+    <% end %>
+        
+    <p>Hi, <%= @name_of_user %></p>
+    <%= @content_body.html_safe %>
+    
+    <p>Thanks and Regards</p>
+    <% if @business_type == "import" %>
+      <p>The MetalMann Team</p>
+    <% else %>
+      <p>MSC MetalMann Team</p>
+    <% end %>
+  </body>
+</html>

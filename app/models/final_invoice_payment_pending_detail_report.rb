@@ -1,0 +1,2 @@
+class FinalInvoicePaymentPendingDetailReport < ApplicationRecord
+end

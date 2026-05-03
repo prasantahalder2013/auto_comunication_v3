@@ -1,0 +1,2 @@
+class AutoCommunicationContent < ApplicationRecord
+end

@@ -1,0 +1,64 @@
+# Copy this file to config/application.yml and fill in real values.
+# config/application.yml is gitignored — never commit it.
+#
+# Example keys (placeholders only):
+# pusher_app_id: "0000"
+# pusher_key: YOUR_PUSHER_KEY
+# pusher_secret: YOUR_PUSHER_SECRET
+# stripe_api_key: YOUR_STRIPE_TEST_SECRET_KEY
+# stripe_publishable_key: YOUR_STRIPE_TEST_PUBLISHABLE_KEY
+#
+# production:
+#   stripe_api_key: YOUR_STRIPE_LIVE_SECRET_KEY
+#   stripe_publishable_key: YOUR_STRIPE_LIVE_PUBLISHABLE_KEY
+
+production:
+  api_host: https://api.example.com
+  REDIS_URL: redis://localhost:6379/0
+  SIDEKIQ_USERNAME: CHANGE_ME
+  SIDEKIQ_PASSWORD: CHANGE_ME
+  RAILS_MAX_THREADS: 20
+  buyer_app_store_url: https://example.com/buyer-app/
+  vendor_app_store_url: https://example.com/vendor-app/
+  SMTP_USER: apikey
+  SMTP_PASS: YOUR_SENDGRID_API_KEY
+  DEFAULT_SENDER_EMAIL: noreply@example.com
+  s3_base_url: https://your-bucket.s3.region.amazonaws.com/live
+  META_ACCESS_TOKEN: YOUR_META_ACCESS_TOKEN
+  META_URL: https://apis.example.com/project-apis/v1/project/PROJECT_ID/messages
+  EMAIL_CONTENT_TRACKER_URL: https://api.example.com/api/email-content
+  EMAIL_CONTENT_TRACKER_API_KEY: YOUR_TRACKER_API_KEY
+  JOB_REPORT_EMAILS: ops@example.com
+staging:
+  api_host: https://api.example.com
+  REDIS_URL: redis://localhost:6379/0
+  SIDEKIQ_USERNAME: CHANGE_ME
+  SIDEKIQ_PASSWORD: CHANGE_ME
+  RAILS_MAX_THREADS: 20
+  buyer_app_store_url: https://example.com/buyer-app/
+  vendor_app_store_url: https://example.com/vendor-app/
+  SMTP_USER: apikey
+  SMTP_PASS: YOUR_SENDGRID_API_KEY
+  DEFAULT_SENDER_EMAIL: noreply@example.com
+  s3_base_url: https://your-bucket.s3.region.amazonaws.com/test
+  META_ACCESS_TOKEN: YOUR_META_ACCESS_TOKEN
+  META_URL: https://apis.example.com/project-apis/v1/project/PROJECT_ID/messages
+  EMAIL_CONTENT_TRACKER_URL: https://api.example.com/api/email-content
+  EMAIL_CONTENT_TRACKER_API_KEY: YOUR_TRACKER_API_KEY
+  JOB_REPORT_EMAILS: ops@example.com
+development:
+  api_host: https://api.example.com
+  SIDEKIQ_USERNAME: CHANGE_ME
+  SIDEKIQ_PASSWORD: CHANGE_ME
+  RAILS_MAX_THREADS: 20
+  buyer_app_store_url: https://example.com/buyer-app/
+  vendor_app_store_url: https://example.com/vendor-app/
+  SMTP_USER: apikey
+  SMTP_PASS: YOUR_SENDGRID_API_KEY
+  DEFAULT_SENDER_EMAIL: noreply@example.com
+  s3_base_url: https://your-bucket.s3.region.amazonaws.com/live
+  META_ACCESS_TOKEN: YOUR_META_ACCESS_TOKEN
+  META_URL: https://apis.example.com/project-apis/v1/project/PROJECT_ID/messages
+  EMAIL_CONTENT_TRACKER_URL: https://api.example.com/api/email-content
+  EMAIL_CONTENT_TRACKER_API_KEY: YOUR_TRACKER_API_KEY
+  JOB_REPORT_EMAILS: ops@example.com

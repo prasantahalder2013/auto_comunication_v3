@@ -1,0 +1,2 @@
+class BuyerCompanyDatum < ApplicationRecord
+end

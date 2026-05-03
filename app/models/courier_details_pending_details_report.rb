@@ -1,0 +1,2 @@
+class CourierDetailsPendingDetailsReport < ApplicationRecord
+end

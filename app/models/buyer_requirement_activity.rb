@@ -1,0 +1,2 @@
+class BuyerRequirementActivity < ApplicationRecord
+end

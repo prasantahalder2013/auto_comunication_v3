@@ -1,0 +1,11 @@
+# Every hour
+# 0 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''PopulateAutoPriceData.prepare_data_and_send_to_country_specific_time'\''' > /home/ubuntu/auto_comunication_to_user/log/cron.log 2>&1
+
+# Everyday 3 pm
+0 15 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/cron.log 2>&1
+
+# Every 6 hour
+0 0 0/6 1/1 * ? * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''PopulateAutoPriceData.prepare_data'\''' > /home/ubuntu/auto_comunication_to_user/log/cron.log 2>&1
+
+# Every hour
+0 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''PopulateAutoPriceData.send_to_country_specific_time'\''' > /home/ubuntu/auto_comunication_to_user/log/cron.log 2>&1

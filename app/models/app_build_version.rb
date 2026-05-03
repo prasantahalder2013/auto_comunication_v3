@@ -1,0 +1,2 @@
+class AppBuildVersion < ApplicationRecord
+end

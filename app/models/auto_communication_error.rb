@@ -1,0 +1,2 @@
+class AutoCommunicationError < ApplicationRecord
+end

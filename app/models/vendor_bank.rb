@@ -1,0 +1,2 @@
+class VendorBank < ApplicationRecord
+end

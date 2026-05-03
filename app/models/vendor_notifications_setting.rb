@@ -1,0 +1,2 @@
+class VendorNotificationsSetting < ApplicationRecord
+end

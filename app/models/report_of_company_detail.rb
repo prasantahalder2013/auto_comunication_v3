@@ -1,0 +1,2 @@
+class ReportOfCompanyDetail < ApplicationRecord
+end

@@ -1,0 +1,85 @@
+# # Every day 9 AM
+# 0 9 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''OfficeEverydayReportPrepare.new.send_out_sms_report'\''' > /home/ubuntu/auto_comunication_to_user/log/office_report.log 2>&1
+# 0 9 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''MarketingInchargeReport.populate'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+
+
+# # Every 15 minutes
+# */15 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunFifteenMinutesJob.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/RunFifteenMinutesJob.log 2>&1
+
+
+# # Every 30 minutes
+# */30 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''SendNotificationToCountrySpecificTime.deliver_sms'\''' > /home/ubuntu/auto_comunication_to_user/log/SendNotificationToCountrySpecificTime_cron.log 2>&1
+# */30 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.every_thirty_minutes'\''' > /home/ubuntu/auto_comunication_to_user/log/every_thirty_minutes_cron.log 2>&1
+
+
+# # Every day 3 AM
+# 0 3 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''PopulateAutoPriceDataVendor.prepare_data'\''' > /home/ubuntu/auto_comunication_to_user/log/every_six_hour.log 2>&1
+# 0 3 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''PopulateAutoPriceData.prepare_data'\''' > /home/ubuntu/auto_comunication_to_user/log/every_six_hour.log 2>&1
+
+# # Every day 1 AM
+# 0 1 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.generate_all_communications'\''' > /home/ubuntu/auto_comunication_to_user/log/everyday_job.log 2>&1
+
+# 0 7 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::AdvancePaymentDetail.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+# 0 7 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::BusinessReadyCompanyReportBuyer.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+# 0 7 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::CourierDetailsPendingDetails.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+# 0 7 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::EtaFinalPaymentDetail.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+# 0 7 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::FinalInvoicePaymentApprovalPendingDetail.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+# 0 7 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::FinalInvoicePaymentPendingDetail.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+
+
+:concurrency: 15
+
+:queues:
+  - [critical, 5]
+  - [default, 3]
+  - [low, 1]
+
+:schedule:
+  OfficeEverydayReportPrepare:
+    cron: '0 9 * * *'   # Every day 9 AM
+    class: OfficeEverydayReportPrepareWorker
+  MarketingInchargeReport:
+    cron: '0 9 * * *'   # Every day 9 AM
+    class: MarketingInchargeReportWorker    
+  RunFifteenMinutesJob:
+    cron: '*/15 * * * *'   # Every 15 minutes
+    class: RunFifteenMinutesJobWorker 
+  SendNotificationToCountrySpecificTime:
+    cron: '*/30 * * * *'   # Every 30 minutes
+    class: SendNotificationToCountrySpecificTimeWorker      
+  RunThirtyMinutesJob:
+    cron: '*/30 * * * *'   # Every 30 minutes
+    class: RunThirtyMinutesJobWorker   
+  PopulateAutoPriceDataVendorReport:
+    cron: '0 3 * * *'   # Every day 3 AM
+    class: PopulateAutoPriceDataVendorReportWorker    
+  PopulateAutoPriceDataReport:
+    cron: '0 3 * * *'   # Every day 3 AM
+    class: PopulateAutoPriceDataReportWorker    
+  RunEverydayJobReport:
+    cron: '0 1 * * *'   # Every day 1 AM
+    class: RunEverydayJobReportWorker  
+  BuyerTransactionManager:
+    cron: '15 0 * * *'   # Every day 12:15 AM
+    class: BuyerTransactionManagerWorker  
+  AdvancePaymentDetailReport:
+    cron: '0 7 * * *'   # Every day 7 AM
+    class: AdvancePaymentDetailReportWorker
+  BusinessReadyCompanyReportBuyerReport:
+    cron: '0 7 * * *'   # Every day 7 AM
+    class: BusinessReadyCompanyReportBuyerReportWorker
+  CourierDetailsPendingDetailsReport:
+    cron: '0 7 * * *'   # Every day 7 AM
+    class: CourierDetailsPendingDetailsReportWorker
+  EtaFinalPaymentDetailReport:
+    cron: '0 7 * * *'   # Every day 7 AM
+    class: EtaFinalPaymentDetailReportWorker
+  FinalInvoicePaymentApprovalPendingDetailReport:
+    cron: '0 7 * * *'   # Every day 7 AM
+    class: FinalInvoicePaymentApprovalPendingDetailReportWorker
+  FinalInvoicePaymentPendingDetailReport:
+    cron: '0 7 * * *'   # Every day 7 AM
+    class: FinalInvoicePaymentPendingDetailReportWorker
+  SidekiqJobReport:
+    cron: '0 10 * * *'   # Every day 10 AM
+    class: SidekiqJobReportWorker

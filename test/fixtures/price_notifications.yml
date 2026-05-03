@@ -1,0 +1,31 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user_id: 1
+  name: MyString
+  phone: MyString
+  email: MyString
+  market_rates: 
+  offers_available: 
+  msg_text_1: MyText
+  country_code: MyString
+  country: MyString
+  timezone: MyString
+  country_code_number: 1
+  currency_name: MyString
+  currency_code: MyString
+
+two:
+  user_id: 1
+  name: MyString
+  phone: MyString
+  email: MyString
+  market_rates: 
+  offers_available: 
+  msg_text_1: MyText
+  country_code: MyString
+  country: MyString
+  timezone: MyString
+  country_code_number: 1
+  currency_name: MyString
+  currency_code: MyString

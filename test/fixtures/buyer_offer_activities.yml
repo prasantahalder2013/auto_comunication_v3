@@ -1,0 +1,17 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user_id: 1
+  offer_id: 1
+  offer_type: 1
+  viewed_offer: false
+  brought_offer: false
+  placed_bid_to_offer: false
+
+two:
+  user_id: 1
+  offer_id: 1
+  offer_type: 1
+  viewed_offer: false
+  brought_offer: false
+  placed_bid_to_offer: false

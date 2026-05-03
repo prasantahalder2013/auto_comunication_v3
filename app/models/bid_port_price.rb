@@ -1,0 +1,2 @@
+class BidPortPrice < ApplicationRecord
+end

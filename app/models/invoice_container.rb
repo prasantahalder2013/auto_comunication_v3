@@ -1,0 +1,2 @@
+class InvoiceContainer < ApplicationRecord
+end

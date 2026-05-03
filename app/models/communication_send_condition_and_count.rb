@@ -1,0 +1,2 @@
+class CommunicationSendConditionAndCount < ApplicationRecord
+end

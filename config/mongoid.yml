@@ -1,0 +1,40 @@
+development:
+  clients:
+    default:
+      # Connect to AWS DocumentDB through an SSH tunnel.
+      # Start the tunnel in another terminal first:
+      #   ssh -i ~/pem/test-db-pem.pem -N -L 27018:docdb-2026-04-04-17-44-05.cluster-chy4wk8yubnt.eu-north-1.docdb.amazonaws.com:27017 ubuntu@13.49.51.132
+      uri: mongodb://root:1J3mA1TY9KWXPUf2suKmFLF-PROD-qq87qerq@localhost:27018/auto_comunication_to_user_development?authSource=admin&directConnection=true&retryWrites=false
+      options:
+        server_selection_timeout: 10
+        connect_timeout: 10
+        ssl: true
+        ssl_ca_cert: /Users/prasantahalder/pem/global-bundle.pem
+        ssl_verify: false
+
+test:
+  clients:
+    default:
+      database: auto_comunication_to_user_test
+      hosts:
+        - localhost:27017
+      options:
+        server_selection_timeout: 5
+
+staging:
+  clients:
+    default:
+      database: auto_comunication_to_user_staging
+      hosts:
+        - localhost:27017
+      options:
+        server_selection_timeout: 5
+
+production:
+  clients:
+    default:
+      database: auto_comunication_to_user_production
+      hosts:
+        - localhost:27017
+      options:
+        server_selection_timeout: 5

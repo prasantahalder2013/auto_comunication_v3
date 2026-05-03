@@ -1,0 +1,2 @@
+class CompanyReferralOption < ApplicationRecord
+end

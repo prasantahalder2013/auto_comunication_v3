@@ -1,0 +1,33 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  sales_date: MyString
+  number_of_days_since_eta_has_passed: 1
+  company_name: MyString
+  contract_number: MyString
+  material: MyString
+  sale_price: MyString
+  loaded_net_quantity: MyString
+  container_series: MyString
+  container_number: MyString
+  invoice_number: MyString
+  fina_invoice_amount: MyString
+  advance_amount_recevied: MyString
+  final_invoice_amount_received: MyString
+  balance_final_invoice_amount: MyString
+
+two:
+  sales_date: MyString
+  number_of_days_since_eta_has_passed: 1
+  company_name: MyString
+  contract_number: MyString
+  material: MyString
+  sale_price: MyString
+  loaded_net_quantity: MyString
+  container_series: MyString
+  container_number: MyString
+  invoice_number: MyString
+  fina_invoice_amount: MyString
+  advance_amount_recevied: MyString
+  final_invoice_amount_received: MyString
+  balance_final_invoice_amount: MyString

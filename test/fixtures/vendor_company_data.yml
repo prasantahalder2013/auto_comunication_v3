@@ -1,0 +1,35 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  company: MyString
+  city: MyString
+  country: MyString
+  rating: MyString
+  total_number_registered_users: MyString
+  bidder_name: MyString
+  bidder_status: MyString
+  bidder_mobile: MyString
+  bidder_email: MyString
+  bidder_rating: MyString
+  bidder_passcode: MyString
+  bidder_first_registered_on: MyString
+  bidder_last_viewed_on: MyString
+  team_members: 
+  team_members_text: MyText
+
+two:
+  company: MyString
+  city: MyString
+  country: MyString
+  rating: MyString
+  total_number_registered_users: MyString
+  bidder_name: MyString
+  bidder_status: MyString
+  bidder_mobile: MyString
+  bidder_email: MyString
+  bidder_rating: MyString
+  bidder_passcode: MyString
+  bidder_first_registered_on: MyString
+  bidder_last_viewed_on: MyString
+  team_members: 
+  team_members_text: MyText

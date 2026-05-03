@@ -1,0 +1,27 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  sales_date: 2021-01-28 23:36:43
+  number_of_days_since_sales_was_confirmed: 1
+  customer_name: MyString
+  sales_contract_number: MyString
+  material: MyString
+  origin: MyString
+  contract_quantity: MyString
+  sales_price: MyString
+  advance_to_pay: MyString
+  advance_received: MyString
+  balance_advance_amount: MyString
+
+two:
+  sales_date: 2021-01-28 23:36:43
+  number_of_days_since_sales_was_confirmed: 1
+  customer_name: MyString
+  sales_contract_number: MyString
+  material: MyString
+  origin: MyString
+  contract_quantity: MyString
+  sales_price: MyString
+  advance_to_pay: MyString
+  advance_received: MyString
+  balance_advance_amount: MyString

@@ -1,0 +1,15 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  communication_type: MyString
+  user_type: MyString
+  user_id: 1
+  message_sent_count: 1
+  limit_reached: false
+
+two:
+  communication_type: MyString
+  user_type: MyString
+  user_id: 1
+  message_sent_count: 1
+  limit_reached: false

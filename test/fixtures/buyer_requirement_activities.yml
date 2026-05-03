@@ -1,0 +1,15 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user_id: 1
+  requirement_id: 1
+  requirement_type: 1
+  requirement_posted: false
+  requirement_posted_on: 2020-01-17 00:19:17
+
+two:
+  user_id: 1
+  requirement_id: 1
+  requirement_type: 1
+  requirement_posted: false
+  requirement_posted_on: 2020-01-17 00:19:17

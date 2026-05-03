@@ -1,0 +1,11 @@
+# Read about fixtures at http://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  not_viewing_offers_email: false
+  not_viewing_offers_sms: false
+  not_viewing_offers_push: false
+
+two:
+  not_viewing_offers_email: false
+  not_viewing_offers_sms: false
+  not_viewing_offers_push: false

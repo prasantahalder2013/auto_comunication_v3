@@ -1,0 +1,2 @@
+class BuyerNotificationsSetting < ApplicationRecord
+end

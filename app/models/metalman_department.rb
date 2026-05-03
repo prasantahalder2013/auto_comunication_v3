@@ -1,0 +1,2 @@
+class MetalmanDepartment < ApplicationRecord
+end

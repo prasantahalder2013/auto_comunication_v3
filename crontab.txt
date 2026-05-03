@@ -1,0 +1,133 @@
+# Edit this file to introduce tasks to be run by cron.
+#
+# Each task to run has to be defined through a single line
+# indicating with different fields when the task will be run
+# and what command to run for the task
+#
+# To define the time you can provide concrete values for
+# minute (m), hour (h), day of month (dom), month (mon),
+# and day of week (dow) or use '*' in these fields (for 'any').#
+# Notice that tasks will be started based on the cron's system
+# daemon's notion of time and timezones.
+#
+# Output of the crontab jobs (including errors) is sent through
+# email to the user the crontab file belongs to (unless redirected).
+#
+# For example, you can run a backup of all your user accounts
+# at 5 a.m every week with:
+# 0 5 * * 1 tar -zcf /var/backups/home.tgz /home/
+#
+# For more information see the manual pages of crontab(5) and cron(8)
+#
+# m h  dom mon dow   command
+
+
+# Begin Whenever generated tasks for: /home/ubuntu/auto_comunication_to_user/config/schedule.rb at: 2019-08-06 20:15:25 +0000
+# 0 15 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/cron.log 2>&1
+
+#0 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''PopulateAutoPriceData.prepare_data_and_send_to_country_specific_time'\''' > /home/ubuntu/auto_comunication_to_user/log/cron.log 2>&1
+
+# Every 6 hour
+# 0 */4 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''PopulateAutoPriceData.prepare_data'\''' > /home/ubuntu/auto_comunication_to_user/log/cron.log 2>&1
+
+# Every hour
+#0 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''PopulateAutoPriceData.send_to_country_specific_time'\''' > /home/ubuntu/auto_comunication_to_user/log/cron.log 2>&1
+
+
+# End Whenever generated tasks for: /home/ubuntu/auto_comunication_to_user/config/schedule.rb at: 2019-08-06 20:15:25 +0000
+
+
+# Every 6 hour
+#0 */4 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''PopulateAutoPriceData.prepare_data'\''' > /home/ubuntu/auto_comunication_to_user/log/PopulateAutoPriceData.log 2>&1
+
+#0 */12 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''PopulateAutoPriceDataVendor.prepare_data'\''' > /home/ubuntu/auto_comunication_to_user/log/PopulateAutoPriceDataVendor.log 2>&1
+
+# Every hour
+# 0 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''SendNotificationToCountrySpecificTime.deliver_sms'\''' > /home/ubuntu/auto_comunication_to_user/log/SendNotificationToCountrySpecificTime_cron.log 2>&1
+# Every 1/2 hour
+#*/30 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''SendNotificationToCountrySpecificTime.deliver_sms'\''' > /home/ubuntu/auto_comunication_to_user/log/SendNotificationToCountrySpecificTime_cron.log 2>&1
+
+# Every 1/2 hour(Offer & Requirement Price Available vendor/buyer)
+# STOPPED RECENTLY  0 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''SendNotificationBuyerToCountrySpecificTime.deliver_sms'\''' > /home/ubuntu/auto_comunication_to_user/log/SendNotificationBuyerToCountrySpecificTime_cron.log 2>&1
+
+# STOPPED RECENTLY */30 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''SendNotificationVendorToCountrySpecificTime.deliver_sms'\''' > /home/ubuntu/auto_comunication_to_user/log/SendNotificationVendorToCountrySpecificTime_cron.log 2>&1
+
+# Every day 9 AM
+#0 9 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''OfficeEverydayReportPrepare.new.send_out_sms_report'\''' > /home/ubuntu/auto_comunication_to_user/log/cron.log 2>&1
+
+
+# Every 15 minutes
+#*/15 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunFifteenMinutesJob.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/RunFifteenMinutesJob.log 2>&1
+
+
+
+
+
+
+
+
+# Every day 9 AM
+0 9 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''OfficeEverydayReportPrepare.new.send_out_sms_report'\''' > /home/ubuntu/auto_comunication_to_user/log/office_report.log 2>&1
+0 9 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''MarketingInchargeReport.populate'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+
+
+# Every 15 minutes
+*/15 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunFifteenMinutesJob.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/RunFifteenMinutesJob.log 2>&1
+
+
+# Every 30 minutes
+*/30 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''SendNotificationToCountrySpecificTime.deliver_sms'\''' > /home/ubuntu/auto_comunication_to_user/log/SendNotificationToCountrySpecificTime_cron.log 2>&1
+*/30 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.every_thirty_minutes'\''' > /home/ubuntu/auto_comunication_to_user/log/every_thirty_minutes_cron.log 2>&1
+
+
+# Every day 3 AM
+0 3 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''PopulateAutoPriceDataVendor.prepare_data'\''' > /home/ubuntu/auto_comunication_to_user/log/every_six_hour.log 2>&1
+0 3 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''PopulateAutoPriceData.prepare_data'\''' > /home/ubuntu/auto_comunication_to_user/log/every_six_hour.log 2>&1
+
+# Every day 1 AM
+0 1 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.generate_all_communications'\''' > /home/ubuntu/auto_comunication_to_user/log/everyday_job.log 2>&1
+
+
+# Every day 2 AM
+#0 2 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/everyday_job.log 2>&1
+#0 2 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.tm_jobs'\''' > /home/ubuntu/auto_comunication_to_user/log/tm_jobs.log 2>&1
+#0 2 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.webinr_jobs'\''' > /home/ubuntu/auto_comunication_to_user/log/webinr_jobs.log 2>&1
+#0 2 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.advance_payment_jobs'\''' > /home/ubuntu/auto_comunication_to_user/log/advance_payment_jobs.log 2>&1
+#0 2 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.prepare_auto_communication_pref'\''' > /home/ubuntu/auto_comunication_to_user/log/everyday_job.log 2>&1
+
+# Every day 6 AM
+#0 6 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/everyday_job.log 2>&1
+#0 6 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.tm_jobs'\''' > /home/ubuntu/auto_comunication_to_user/log/tm_jobs.log 2>&1
+#0 6 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.webinr_jobs'\''' > /home/ubuntu/auto_comunication_to_user/log/webinr_jobs.log 2>&1
+#0 6 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.advance_payment_jobs'\''' > /home/ubuntu/auto_comunication_to_user/log/advance_payment_jobs.log 2>&1
+#0 6 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.prepare_auto_communication_pref'\''' > /home/ubuntu/auto_comunication_to_user/log/everyday_job.log 2>&1
+
+# Every day 10 AM
+#0 10 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/everyday_job.log 2>&1
+#0 10 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.tm_jobs'\''' > /home/ubuntu/auto_comunication_to_user/log/tm_jobs.log 2>&1
+#0 10 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.webinr_jobs'\''' > /home/ubuntu/auto_comunication_to_user/log/webinr_jobs.log 2>&1
+#0 10 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.advance_payment_jobs'\''' > /home/ubuntu/auto_comunication_to_user/log/advance_payment_jobs.log 2>&1
+#0 10 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.prepare_auto_communication_pref'\''' > /home/ubuntu/auto_comunication_to_user/log/everyday_job.log 2>&1
+
+# Every day 2 PM
+#0 14 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/everyday_job.log 2>&1
+#0 14 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.tm_jobs'\''' > /home/ubuntu/auto_comunication_to_user/log/tm_jobs.log 2>&1
+#0 14 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.webinr_jobs'\''' > /home/ubuntu/auto_comunication_to_user/log/webinr_jobs.log 2>&1
+#0 14 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.advance_payment_jobs'\''' > /home/ubuntu/auto_comunication_to_user/log/advance_payment_jobs.log 2>&1
+#0 14 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''RunEverydayJob.prepare_auto_communication_pref'\''' > /home/ubuntu/auto_comunication_to_user/log/everyday_job.log 2>&1
+
+
+#0 7 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::AdvancePaymentDetail.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+#0 7 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::BusinessReadyCompanyReportBuyer.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+#0 7 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::CourierDetailsPendingDetails.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+#0 7 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::EtaFinalPaymentDetail.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+#0 7 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::FinalInvoicePaymentApprovalPendingDetail.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+#0 7 * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::FinalInvoicePaymentPendingDetail.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+
+
+0 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::AdvancePaymentDetail.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+0 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::BusinessReadyCompanyReportBuyer.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+0 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::CourierDetailsPendingDetails.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+0 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::EtaFinalPaymentDetail.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+0 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::FinalInvoicePaymentApprovalPendingDetail.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
+0 * * * * /bin/bash -l -c 'cd /home/ubuntu/auto_comunication_to_user && bundle exec bin/rails runner -e production '\''Report::FinalInvoicePaymentPendingDetail.perform'\''' > /home/ubuntu/auto_comunication_to_user/log/MarketingInchargeReport.log 2>&1
