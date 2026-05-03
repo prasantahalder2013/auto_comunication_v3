@@ -1,3 +1,6 @@
+# Auto Communication to User
+Automates scheduled SMS notifications and price data population via Rails background jobs and cron tasks.
+
 <!-- Let them run once or 2,3,4 times a day -->
 PopulateAutoPriceData.prepare_data
 PopulateAutoPriceDataVendor.prepare_data
